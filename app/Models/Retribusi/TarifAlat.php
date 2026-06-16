@@ -2,6 +2,7 @@
 
 namespace App\Models\Retribusi;
 
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TarifAlat extends Model
 {
-    use HasFactory;
+    use HasFactory, Auditable;
 
     protected $table = 'm_tarif_alat';
 

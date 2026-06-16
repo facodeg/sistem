@@ -398,6 +398,10 @@ class PermohonanUjiController extends Controller
                 'updated_by' => Auth::id(),
             ]);
 
+            // Notifikasi SKRD terbit ke pemohon (Task 9)
+            app(\App\Services\Retribusi\NotifikasiService::class)
+                ->skrdTerbit($skrdBaru, $permohonan);
+
             DB::commit();
 
             flash('SKRD berhasil diterbitkan dengan nomor ' . $nomorSkrd);

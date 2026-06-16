@@ -3,12 +3,13 @@
 namespace App\Models\Retribusi;
 
 use App\Models\Auth\User;
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class SewaPembayaran extends Model
 {
-    use HasFactory;
+    use HasFactory, Auditable;
 
     protected $table = 't_sewa_pembayaran';
 
