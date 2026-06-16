@@ -37,7 +37,13 @@ class RoleMiddleware
             return $next($request);
         }
 
-        // Catatan: percobaan akses tidak sah akan dicatat audit trail pada Task 10.
+        // Catat percobaan akses tidak sah ke audit trail (Task 10)
+        \App\Observers\AuditObserver::catatAksesDitolak(
+            $request->route()?->getActionName() ?? 'unknown',
+            null,
+            'Peran ' . ($peran ?? 'null') . ' mencoba akses yang membutuhkan: ' . implode(',', $roles)
+        );
+
         return $this->tolak($request, 'Anda tidak memiliki hak akses untuk tindakan ini.', 403);
     }
 

@@ -184,6 +184,11 @@ class SkrdController extends Controller
             // Update permohonan.status berdasarkan progress
             $this->refreshPermohonanStatus($skrd, $peran, $keputusan);
 
+            // Notifikasi perubahan status ke pemohon (Task 9)
+            $permohonan->refresh();
+            app(\App\Services\Retribusi\NotifikasiService::class)
+                ->statusBerubah($permohonan, $permohonan->status, $request->catatan);
+
             DB::commit();
 
             flash('Keputusan ' . str_replace('_', ' ', $peran) . ': ' . $keputusan . ' tercatat.');

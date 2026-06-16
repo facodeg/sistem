@@ -121,6 +121,13 @@ Route::controller(\App\Http\Controllers\Frontend\PortalPemohonController::class)
         Route::get('/{nomor}/sertifikat/{sertifikatId}', 'unduhSertifikat')->name('unduh-sertifikat');
     });
 
+// Pelacakan status publik — verifikasi nomor registrasi + kontak (Task 11)
+Route::controller(\App\Http\Controllers\Frontend\PelacakanController::class)
+    ->prefix('lacak')->name('lacak.publik.')->group(function () {
+        Route::get('/', 'form')->name('form');
+        Route::post('/', 'cari')->name('cari');
+    });
+
 /*
  * ==========================================================
  * Google OAuth (Login Pemohon Publik / Instansi)
@@ -158,6 +165,15 @@ Route::middleware('auth:pemohon')->prefix('pemohon')->name('pemohon.')->group(fu
         // Estimasi biaya real-time (AJAX)
         Route::post('/estimasi/sewa', 'estimasiSewa')->name('estimasi.sewa');
         Route::post('/estimasi/uji', 'estimasiUji')->name('estimasi.uji');
+    });
+
+    // Pelacakan status & unduh dokumen (Task 11)
+    Route::controller(\App\Http\Controllers\Frontend\PelacakanController::class)->group(function () {
+        Route::get('/lacak/sewa/{id}', 'statusSewa')->name('lacak.sewa');
+        Route::get('/lacak/uji/{id}', 'statusUji')->name('lacak.uji');
+        Route::get('/unduh/{jenis}/{id}', 'unduh')->name('unduh');
+        Route::get('/notifikasi', 'notifikasi')->name('notifikasi');
+        Route::post('/notifikasi/{id}/baca', 'notifikasiBaca')->name('notifikasi.baca');
     });
 });
 
@@ -330,6 +346,12 @@ Route::middleware(['auth','auth'])->group(function () {
 
     // Rekap Harian Bendahara
     Route::get('admin/transaksi/rekap-harian', [RekapHarianController::class, 'index'])->name('transaksi-rekap.harian');
+
+    // Audit Trail — read-only (Req 10 / Task 10)
+    Route::prefix('admin/audit-log')->name('audit-log.')->middleware('role:admin')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\Retribusi\AuditLogController::class, 'index'])->name('index');
+        Route::get('/{id}', [\App\Http\Controllers\Admin\Retribusi\AuditLogController::class, 'show'])->name('show');
+    });
 
     // Manajemen Modul Retribusi
     Route::prefix('admin/pengaturan/modul')->name('modul.')->group(function () {

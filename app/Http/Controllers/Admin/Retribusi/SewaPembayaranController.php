@@ -157,6 +157,12 @@ class SewaPembayaranController extends Controller
                     'jumlah_bayar' => $jumlah,
                     'diterbitkan_oleh' => Auth::id(),
                 ]);
+
+                // Notifikasi pembayaran valid ke pemohon (Task 9)
+                if ($permohonan) {
+                    app(\App\Services\Retribusi\NotifikasiService::class)
+                        ->pembayaranValid($pembayaran, $permohonan);
+                }
             }
 
             DB::commit();

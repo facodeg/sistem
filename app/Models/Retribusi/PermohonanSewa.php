@@ -5,13 +5,14 @@ namespace App\Models\Retribusi;
 use App\Models\Data\DataUnit;
 use App\Models\Auth\User;
 use App\Models\Auth\UserExternal;
+use App\Traits\Auditable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PermohonanSewa extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, Auditable;
 
     protected $table = 't_permohonan_sewa';
 

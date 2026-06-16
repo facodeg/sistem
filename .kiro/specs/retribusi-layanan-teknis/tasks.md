@@ -124,69 +124,69 @@ Rencana implementasi penyempurnaan Sistem Retribusi Layanan Teknis. Tugas disusu
   - Uji konflik alat (irisan tanggal) dan kapasitas lab tidak terlampaui
   - _Requirements: 5.1, 5.2, 6.1, 6.2_
 
-- [ ] 8. Keuangan: konfigurasi kas, rekonsiliasi, pelaporan
-- [ ] 8.1 Migrasi & model `m_konfigurasi_kas`
+- [x] 8. Keuangan: konfigurasi kas, rekonsiliasi, pelaporan
+- [x] 8.1 Migrasi & model `m_konfigurasi_kas`
   - Simpan kode_rekening_pad, nomor_rekening_kas, bank_kas (per unit/layanan/global)
   - Ganti literal hardcoded di penerbitan STS dengan konfigurasi
   - _Requirements: 8.1_
 
-- [ ] 8.2 Implementasi `RekonsiliasiService`
+- [x] 8.2 Implementasi `RekonsiliasiService`
   - Alur tindak lanjut kurang_bayar/kelebihan_bayar hingga selesai; catat rekonsiliator & waktu (tambah kolom `status_rekonsiliasi` jika belum ada)
   - _Requirements: 8.2_
 
-- [ ] 8.3 Verifikasi & rapikan pelaporan keuangan
+- [x] 8.3 Verifikasi & rapikan pelaporan keuangan
   - Rekap PAD (valid saja) per layanan/unit/periode; rekap harian per kanal; tunggakan + umur tunggakan
   - _Requirements: 8.3, 8.4, 8.5, 8.6_
 
-- [ ] 8.4 Tulis feature test alur keuangan
+- [x] 8.4 Tulis feature test alur keuangan
   - Pembayaran valid → SKRD dibayar + permohonan Dibayar (atomik) + TBP; cegah double settlement & hapus pembayaran valid; rekonsiliasi kurang/lebih bayar
   - _Requirements: 7.1, 7.2, 7.3, 7.5, 7.6, 8.2, 8.6_
 
-- [ ] 9. Notifikasi status
-- [ ] 9.1 Implementasi `NotifikasiService` + kanal email/in-app
+- [x] 9. Notifikasi status
+- [x] 9.1 Implementasi `NotifikasiService` + kanal email/in-app
   - Migrasi `t_notifikasi_pemohon` (atau tabel notifications standar)
   - _Requirements: 3.3_
 
-- [ ] 9.2 Pasang pemicu notifikasi pada perubahan status & dokumen
+- [x] 9.2 Pasang pemicu notifikasi pada perubahan status & dokumen
   - Status permohonan berubah, SKRD terbit, pembayaran valid, sertifikat/BAST terbit
   - _Requirements: 3.2, 3.3_
 
-- [ ] 9.3 Tulis feature test notifikasi
+- [x] 9.3 Tulis feature test notifikasi
   - Uji notifikasi terkirim/tertulis saat status berubah
   - _Requirements: 3.3_
 
-- [ ] 10. Audit Trail terpusat
-- [ ] 10.1 Migrasi & model `t_audit_log`
+- [x] 10. Audit Trail terpusat
+- [x] 10.1 Migrasi & model `t_audit_log`
   - Kolom aktor, aksi, auditable_type/id, perubahan_json, ip, user_agent, created_at + index
   - _Requirements: 10.1, 10.2_
 
-- [ ] 10.2 Trait `Auditable` + `AuditObserver`
+- [x] 10.2 Trait `Auditable` + `AuditObserver`
   - Catat created/updated/deleted (diff field, kecuali timestamps) pada entitas penting: permohonan, SKRD, pembayaran, tarif, STS/TBP
   - _Requirements: 10.1, 10.2_
 
-- [ ] 10.3 Tampilan log auditor (read-only) + pencatatan akses ditolak
+- [x] 10.3 Tampilan log auditor (read-only) + pencatatan akses ditolak
   - Filter berdasarkan aktor, entitas, rentang waktu, jenis aksi; entri immutable bagi pengguna umum; catat percobaan akses tidak sah dari middleware
   - _Requirements: 10.3, 10.4, 10.5_
 
-- [ ] 10.4 Tulis test audit trail
+- [x] 10.4 Tulis test audit trail
   - Uji create/update/delete menghasilkan tepat satu entri dengan diff benar; entri tidak dapat diubah pengguna umum
   - _Requirements: 10.1, 10.4_
 
-- [ ] 11. Pelacakan status & unduh dokumen pemohon
-- [ ] 11.1 Lengkapi portal pelacakan status (login & tanpa login)
+- [x] 11. Pelacakan status & unduh dokumen pemohon
+- [x] 11.1 Lengkapi portal pelacakan status (login & tanpa login)
   - Tampilkan posisi alur + tanggal tiap tahap; unduh SKRD/TBP/Sertifikat/BAST
   - _Requirements: 3.2, 3.4, 3.5, 3.6, 3.7_
 
-- [ ] 11.2 Tulis feature test pelacakan & unduh
+- [x] 11.2 Tulis feature test pelacakan & unduh
   - Uji pelacakan via nomor registrasi + verifikasi kontak; ketersediaan unduhan sesuai tahap
   - _Requirements: 3.4, 3.5, 3.6, 3.7_
 
-- [ ] 12. Integrasi akhir & regresi
-- [ ] 12.1 Uji regresi route/view eksisting pasca konsolidasi guard
+- [x] 12. Integrasi akhir & regresi
+- [x] 12.1 Uji regresi route/view eksisting pasca konsolidasi guard
   - Pastikan halaman publik, portal pemohon, dan panel admin tetap berfungsi
   - _Requirements: 11.5_
 
-- [ ] 12.2 Verifikasi correctness properties lintas-modul
+- [x] 12.2 Verifikasi correctness properties lintas-modul
   - Validasi Property 1–10 melalui pengujian terkait (integritas SKRD, SoD, urutan, no double pay, PAD valid, konflik jadwal, kapasitas lab, konsistensi status, kelengkapan audit)
   - _Requirements: 1.3, 4.4, 4.5, 5.1, 6.1, 7.5, 8.6, 10.1_
 
